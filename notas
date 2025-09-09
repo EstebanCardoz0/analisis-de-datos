@@ -1,0 +1,31 @@
+# 📝 Chuleta básica de pandas
+
+import pandas as pd
+
+# 1. Importar y abrir archivo
+df = pd.read_csv("archivo.csv")     # Abrir CSV como tabla
+print(df.head())                    # Ver primeras 5 filas
+
+# 2. Revisar datos
+df.info()           # Resumen de columnas y tipos de datos
+df.isnull().sum()   # Contar valores vacíos (NaN) por columna
+
+# 3. Limpiar datos
+df = df.drop_duplicates()                     # Eliminar filas repetidas
+df["AREA"] = df["AREA"].fillna("Sin área")    # Rellenar huecos de texto
+df["REMUNERACION"] = df["REMUNERACION"].fillna(0)  # Rellenar huecos numéricos
+
+# 4. Filtrar filas
+df[df["REMUNERACION"] > 400000]   # Sueldo mayor a 400k
+df[(df["AREA"] == "Ventas") & (df["REMUNERACION"] < 500000)]  # Condiciones combinadas
+
+# 5. Seleccionar columnas
+df[["NOMBRE", "AREA"]]   # Mostrar solo esas columnas
+df.loc[df["AREA"]=="Tecnología", ["NOMBRE","REMUNERACION"]]  # Filtrar + elegir columnas
+
+# 6. Ordenar datos
+df.sort_values("REMUNERACION")                      # Orden ascendente
+df.sort_values("REMUNERACION", ascending=False)     # Orden descendente
+
+# 7. Guardar cambios
+df.to_csv("nuevo_archivo.csv", index=False)   # Guardar sin la columna de índices
